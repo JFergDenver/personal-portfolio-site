@@ -31,17 +31,31 @@ window.MM_DATA = (function () {
 
   /* Games for the next stretch. p = [team, Torvik win chance]. */
   var GAMES = [
-    { d: "2026-11-21", a: "Michigan", h: "Villanova", time: "7:00 PM ET · 5:00 PM MT", p: ["Villanova", 51] },
-    { d: "2026-11-21", a: "Denver", h: "Eastern Michigan", p: ["Denver", 17] },
-    { d: "2026-11-23", a: "Denver", h: "Kansas", p: ["Denver", 1] },
+    { d: "2026-11-21", a: "Michigan", h: "Villanova", s: [73, 79] },
+    { d: "2026-11-21", a: "Denver", h: "Eastern Michigan", s: [68, 70] },
+    { d: "2026-11-23", a: "Denver", h: "Kansas", s: [67, 84] },
     { d: "2026-11-24", a: "Vanderbilt", h: "Ohio State", p: ["Ohio State", 54] },
-    { d: "2026-11-24", a: "Coppin St.", h: "Villanova", p: ["Villanova", 99] },
-    { d: "2026-11-24", a: "Michigan", h: "Creighton", neutral: true, p: ["Michigan", 67] },
+    { d: "2026-11-24", a: "Coppin St.", h: "Villanova", s: [52, 70] },
+    { d: "2026-11-24", a: "Michigan", h: "Creighton", neutral: true, s: [73, 99] },
     { d: "2026-11-25", a: "Penn State", h: "Memphis", neutral: true, p: ["Penn State", 47] },
+    { d: "2026-11-26", a: "Michigan", h: "Miami", neutral: true, s: [70, 97] },
+    { d: "2026-11-27", a: "Michigan", h: "Kansas St.", neutral: true, s: [98, 69] },
     { d: "2026-11-27", a: "Villanova", h: "Kansas", p: ["Villanova", 15] },
+    { d: "2026-11-27", a: "Penn State", h: "Mississippi St.", neutral: true },
     { d: "2026-11-28", a: "Denver", h: "New Mexico St.", p: ["Denver", 21] },
     { d: "2026-11-29", a: "Lipscomb", h: "Ohio State", p: ["Ohio State", 96] }
   ];
+
+  /* Completed results per followed team, own score first. [date, site (vs home / at away / n neutral), opponent, own score, opp score].
+     Only scores confirmed by two sources (ESPN + Sports-Reference, or Sports-Reference + the school site) are listed. */
+  var SEASON = {
+    "Villanova": [["2026-11-01","n","Notre Dame",72,74],["2026-11-06","vs","Holy Cross",95,66],["2026-11-10","vs","La Salle",80,59],["2026-11-14","vs","Rider",99,62],["2026-11-17","at","Pittsburgh",61,81],["2026-11-21","vs","Michigan",79,73],["2026-11-24","vs","Coppin St.",70,52]],
+    "Penn State": [["2026-11-02","vs","Canisius",97,57],["2026-11-05","vs","Chattanooga",97,93],["2026-11-08","n","Pittsburgh",76,82],["2026-11-12","vs","Mercyhurst",72,57],["2026-11-15","vs","New Haven",86,52],["2026-11-18","vs","IU Indy",81,74]],
+    "Denver": [["2026-11-02","at","Wisconsin",68,75],["2026-11-07","at","UC Riverside",60,64],["2026-11-14","vs","Wyoming",53,76],["2026-11-16","vs","UC Colorado Springs",101,63],["2026-11-21","at","Eastern Michigan",68,70],["2026-11-23","at","Kansas",67,84]],
+    "Michigan": [["2026-11-02","vs","Oakland",84,68],["2026-11-06","n","UConn",77,85],["2026-11-11","vs","Marquette",84,70],["2026-11-15","vs","William & Mary",123,79],["2026-11-21","at","Villanova",73,79],["2026-11-24","n","Creighton",73,99],["2026-11-26","n","Miami",70,97],["2026-11-27","n","Kansas St.",98,69]],
+    "Ohio State": [["2026-11-02","n","BYU",83,94],["2026-11-06","vs","Youngstown St.",89,65],["2026-11-09","vs","Marshall",84,74],["2026-11-13","at","UConn",68,84],["2026-11-16","vs","Prairie View A&M",86,59],["2026-11-19","vs","UMBC",101,62]]
+  };
+
 
   /* Top 50 by T-Rank: rank, team, conf, W-L, AdjOE, AdjDE, Barthag, WAB, SOS, AP, BPI, tempo, note */
   var TOP = [
@@ -99,9 +113,11 @@ window.MM_DATA = (function () {
 
   return {
     asOf: "Nov 21, 2026",
+    scoresAsOf: "Nov 28, 2026",
     FOLLOW: FOLLOW,
     TEAMS: TEAMS,
     GAMES: GAMES,
+    SEASON: SEASON,
     TOP: TOP
   };
 })();
