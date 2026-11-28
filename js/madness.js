@@ -5,7 +5,7 @@
 
   var D = window.MM_DATA;
   if (!D) return;
-  var FOLLOW = D.FOLLOW, TEAMS = D.TEAMS, GAMES = D.GAMES, TOP = D.TOP;
+  var FOLLOW = D.FOLLOW, TEAMS = D.TEAMS, GAMES = D.GAMES, SEASON = D.SEASON || {}, TOP = D.TOP;
   var ABBR = { "Villanova": "NOVA", "Penn State": "PSU", "Denver": "DU", "Michigan": "MICH", "Ohio State": "OSU" };
   var WATCH_KEY = "mm2027_watch";
 
@@ -45,6 +45,8 @@
   /* ---- Header strip ---- */
   var asOf = document.getElementById("asof");
   if (asOf) asOf.textContent = D.asOf;
+  var scoresAsOf = document.getElementById("scores-asof");
+  if (scoresAsOf && D.scoresAsOf) scoresAsOf.textContent = D.scoresAsOf;
 
   /* ---- This week ---- */
   function todayKey() {
@@ -80,13 +82,61 @@
         if (g.neutral) m.appendChild(el("span", "at", " (neutral site)"));
         line.appendChild(m);
         var meta = el("div", "meta num");
-        if (g.time) { meta.appendChild(el("b", null, g.time)); meta.appendChild(document.createTextNode(" · ")); }
-        meta.appendChild(document.createTextNode("Torvik: " + g.p[0] + " " + g.p[1] + "%"));
+        if (g.s) {
+          var awayWon = g.s[0] > g.s[1];
+          meta.appendChild(el("b", null, "Final"));
+          meta.appendChild(document.createTextNode(" · "));
+          meta.appendChild(el(awayWon ? "b" : "span", null, g.a + " " + g.s[0]));
+          meta.appendChild(document.createTextNode(", "));
+          meta.appendChild(el(awayWon ? "span" : "b", null, g.h + " " + g.s[1]));
+        } else if (g.d < today) {
+          meta.appendChild(document.createTextNode("Score not yet confirmed"));
+        } else {
+          if (g.time) { meta.appendChild(el("b", null, g.time)); meta.appendChild(document.createTextNode(" · ")); }
+          if (g.p) meta.appendChild(document.createTextNode("Torvik: " + g.p[0] + " " + g.p[1] + "%"));
+        }
         line.appendChild(meta);
         list.appendChild(line);
       });
       day.appendChild(list);
       box.appendChild(day);
+    });
+  }
+
+  /* ---- Season results (completed games only, per followed team) ---- */
+  function renderSeason() {
+    var box = document.getElementById("season");
+    if (!box) return;
+    TEAMS.forEach(function (t) {
+      var rows = SEASON[t.name] || [];
+      var w = 0, l = 0;
+      rows.forEach(function (r) { if (r[3] > r[4]) w++; else l++; });
+      var card = el("article", "season-team");
+      var h = el("h3");
+      h.appendChild(badge(t.name));
+      h.appendChild(document.createTextNode(t.name));
+      h.appendChild(el("span", "num season-rec", w + "-" + l));
+      card.appendChild(h);
+      var list = el("ol", "season-list");
+      rows.forEach(function (r) {
+        var li = el("li", r[3] > r[4] ? "win" : "loss");
+        li.appendChild(el("span", "sd num", new Date(r[0] + "T12:00:00").toLocaleDateString("en-US", { month: "numeric", day: "numeric" })));
+        li.appendChild(el("span", "so", (r[1] === "at" ? "at " : r[1] === "n" ? "vs " : "") + r[2] + (r[1] === "n" ? " (N)" : "")));
+        li.appendChild(el("span", "ss num", (r[3] > r[4] ? "W " : "L ") + r[3] + "-" + r[4]));
+        list.appendChild(li);
+      });
+      card.appendChild(list);
+      box.appendChild(card);
+    });
+    var tabs = document.querySelectorAll(".view-toggle button");
+    var days = document.getElementById("days");
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.addEventListener("click", function () {
+        var season = b.getAttribute("data-view") === "season";
+        days.hidden = season;
+        box.hidden = !season;
+        Array.prototype.forEach.call(tabs, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      });
     });
   }
 
@@ -335,6 +385,7 @@
   }
 
   renderGames();
+  renderSeason();
   renderStories();
   renderChart();
   window.addEventListener("resize", function () {

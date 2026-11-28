@@ -45,8 +45,13 @@
 
     <section id="games">
       <h2>this week</h2>
-      <p class="sub">Games for your five teams. Percentages are Torvik's chance that the named team wins.</p>
+      <p class="sub">Games for your five teams. Percentages are Torvik's chance that the named team wins. Scores shown only when two sources agree; checked <span id="scores-asof"></span>.</p>
+      <div class="view-toggle" role="group" aria-label="Schedule view">
+        <button type="button" data-view="week" aria-pressed="true">this week</button>
+        <button type="button" data-view="season" aria-pressed="false">season results</button>
+      </div>
       <div id="days"></div>
+      <div id="season" class="season" hidden></div>
     </section>
 
     <section id="teams">

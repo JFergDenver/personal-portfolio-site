@@ -96,7 +96,93 @@
 }
 
 .sched-day.past {
-  opacity: 0.5;
+  opacity: 0.75;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 0;
+  margin: 0.75rem 0 1rem;
+}
+
+.view-toggle button {
+  font: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--text);
+  cursor: pointer;
+}
+
+.view-toggle button + button {
+  border-left: 0;
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.season {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem 2rem;
+  border-top: 1px solid var(--text);
+  padding-top: 1rem;
+}
+
+.season[hidden], #days[hidden] {
+  display: none;
+}
+
+.season-team {
+  min-width: 0;
+}
+
+.season-team h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.season-rec {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.season-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.season-list li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.season-list .sd {
+  color: var(--text-dim);
+}
+
+.season-list .ss {
+  font-weight: 700;
+}
+
+.season-list li.loss .ss {
+  color: var(--text-dim);
+  font-weight: 400;
 }
 
 .sched-date {
